@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOMS Login - UM Digos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #f5f5f5;
+            --accent: #ff6d00;
+            --text: #333;
+            --text-light: #666;
+            --white: #fff;
+            --border: #ddd;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --admin: #1a73e8;
+            --coach: #4caf50;
+            --athlete: #ff6d00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .welcome-text h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-text p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .features {
+            margin-top: 30px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .feature-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        .login-form {
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-with-icon input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+            outline: none;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .role-option {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .role-option:hover {
+            border-color: var(--primary);
+        }
+
+        .role-option.selected {
+            border-color: var(--primary);
+            background: rgba(26, 115, 232, 0.1);
+        }
+
+        .role-option.admin.selected {
+            border-color: var(--admin);
+            background: rgba(26, 115, 232, 0.1);
+        }
+
+        .role-option.coach.selected {
+            border-color: var(--coach);
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .role-option.athlete.selected {
+            border-color: var(--athlete);
+            background: rgba(255, 109, 0, 0.1);
+        }
+
+        .role-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .admin .role-icon {
+            color: var(--admin);
+        }
+
+        .coach .role-icon {
+            color: var(--coach);
+        }
+
+        .athlete .role-icon {
+            color: var(--athlete);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: var(--primary);
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-dark);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .demo-accounts {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .demo-accounts h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .demo-account {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: var(--secondary);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .demo-account:hover {
+            background: rgba(26, 115, 232, 0.1);
+        }
+
+        .demo-role {
+            font-weight: 500;
+        }
+
+        .demo-account.admin .demo-role {
+            color: var(--admin);
+        }
+
+        .demo-account.coach .demo-role {
+            color: var(--coach);
+        }
+
+        .demo-account.athlete .demo-role {
+            color: var(--athlete);
+        }
+
+        .demo-credentials {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+            
+            .login-left {
+                padding: 30px;
+            }
+            
+            .login-right {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .role-selector {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>SOMS</h1>
+                    <p>UM Digos</p>
+                </div>
+            </div>
+            
+            <div class="welcome-text">
+                <h2>Welcome to SOMS</h2>
+                <p>Sports Office Management System for UM Digos. Streamline athlete, coach, and equipment management with our comprehensive digital platform.</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div>
+                        <h3>Athlete Management</h3>
+                        <p>Track performance and evaluation records</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <h3>Coach Management</h3>
+                        <p>Maintain profiles, schedules, and evaluations</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div>
+                        <h3>Equipment Inventory</h3>
+                        <p>Track usage and availability of sports gear</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-right">
+            <div class="login-form">
+                <div class="login-header">
+                    <h2>Sign In to Your Account</h2>
+                    <p>Select your role and enter your credentials</p>
+                </div>
+                
+                <div class="role-selector">
+                    <div class="role-option admin selected" data-role="admin">
+                        <div class="role-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="role-name">Administrator</div>
+                    </div>
+                    <div class="role-option coach" data-role="coach">
+                        <div class="role-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="role-name">Coach</div>
+                    </div>
+                    <div class="role-option athlete" data-role="athlete">
+                        <div class="role-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div class="role-name">Athlete</div>
+                    </div>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-login">Sign In</button>
+                </form>
+                
+                <div class="forgot-password">
+                    <a href="#">Forgot your password?</a>
+                </div>
+                
+                <div class="demo-accounts">
+                    <h3>Demo Accounts (Click to fill)</h3>
+                    <div class="demo-account admin" data-username="admin" data-password="admin123">
+                        <div class="demo-role">Administrator</div>
+                        <div class="demo-credentials">admin / admin123</div>
+                    </div>
+                    <div class="demo-account coach" data-username="coach_maria" data-password="coach456">
+                        <div class="demo-role">Coach</div>
+                        <div class="demo-credentials">coach_maria / coach456</div>
+                    </div>
+                    <div class="demo-account athlete" data-username="athlete_juan" data-password="athlete789">
+                        <div class="demo-role">Athlete</div>
+                        <div class="demo-credentials">athlete_juan / athlete789</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Role selection
+            const roleOptions = document.querySelectorAll('.role-option');
+            roleOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    roleOptions.forEach(opt => opt.classList.remove('selected'));
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Demo account filling
+            const demoAccounts = document.querySelectorAll('.demo-account');
+            demoAccounts.forEach(account => {
+                account.addEventListener('click', function() {
+                    const username = this.getAttribute('data-username');
+                    const password = this.getAttribute('data-password');
+                    const role = this.classList[1]; // admin, coach, or athlete
+                    
+                    // Set the username and password
+                    document.getElementById('username').value = username;
+                    document.getElementById('password').value = password;
+                    
+                    // Select the corresponding role
+                    roleOptions.forEach(opt => opt.classList.remove('selected'));
+                    document.querySelector(`.role-option.${role}`).classList.add('selected');
+                });
+            });
+            
+            // Form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const selectedRole = document.querySelector('.role-option.selected').getAttribute('data-role');
+                
+                // Simple validation
+                if (username && password) {
+                    // In a real application, this would send the data to a server
+                    alert(`Login attempted as ${selectedRole} with username: ${username}`);
+                    
+                    // For demo purposes, redirect based on role
+                    // In a real app, this would be handled after authentication
+                    switch(selectedRole) {
+                        case 'admin':
+                            window.location.href = 'admin-dashboard.html';
+                            break;
+                        case 'coach':
+                            window.location.href = 'coach-dashboard.html';
+                            break;
+                        case 'athlete':
+                            window.location.href = 'athlete-dashboard.html';
+                            break;
+                    }
+                } else {
+                    alert('Please enter both username and password');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

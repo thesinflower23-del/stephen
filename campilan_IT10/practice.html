@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        function calculate(){   
+            let age = parseInt(prompt("Enter your age: "));
+            let total = 0;
+           // confirm("Your age five years from now is " + total);
+            // alert("Your age five years from now is " + total);
+            // document.getElementById('demo').innerHTML = "Your age five years from now is " + total;
+            if(age >= 10){
+                total = age + 5;
+                alert("Your age five years from now is " + total);
+
+            }else if(age>10 && age <=25){
+                alert("Your age is between 11 - 25 " );
+            }else{
+                alert("Your age is " + age);
+            }
+        
+        }
+    </script>
+
+     <button onclick="calculate()" >Click Me</button>
+
+    <h1 id ="demo"></h1> 
+</body>
+</html>
